@@ -16,6 +16,9 @@ public class PlayerMovement : MonoBehaviour
     {
         
         float x = Input.GetAxisRaw("Horizontal");
+        GetComponent<Animator>().Play(x != 0 ? "Run" : "Idle");
+
+        if (x != 0) GetComponent<SpriteRenderer>().flipX = x < 0;
         rb.velocity = new Vector2(x * speed, rb.velocity.y);
 
         if (Input.GetKeyDown(KeyCode.Space) && onGround)
