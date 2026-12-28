@@ -13,9 +13,5 @@ public class Coin : MonoBehaviour
         }
     }
 
-    void OnGUI()   
-    {
-        GUI.skin.label.fontSize = 30;
-        GUI.Label(new Rect(20, 20, 300, 50), "Score: " + score);
-    }
+   
 }
